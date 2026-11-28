@@ -56,7 +56,8 @@
             "label": "$(stop) LiveProcMon: Stop Monitoring",
             "dependsOrder": "sequence",
             "dependsOn": [
-                "LiveProcMon: Stop Monitoring (opened terminal for failure case)",
+                "LiveProcMon: Terminate Generator",
+                "LiveProcMon: Terminate Server",
                 "VSCode Utility: Toggle Terminal Twice",
             ]
         },
@@ -72,38 +73,36 @@
             "dependsOrder": "parallel",
         },
         {
-            "label": "LiveProcMon: Stop Monitoring (opened terminal for failure case)",
-            "hide": true,
-            "dependsOn": [
-                "LiveProcMon: Terminate Generator",
-                "LiveProcMon: Terminate Server",
-            ],
-            "dependsOrder": "parallel",
-        },
-        {
             "label": "LiveProcMon: Terminate Generator",
+            "type": "shell",
             "hide": true,
-            "command": "${input:terminateLiveProcMonGeneratorTask}",
+            "command": "echo ${input:terminateLiveProcMonGeneratorTask}",
+            "problemMatcher": []
         },
         {
             "label": "LiveProcMon: Terminate Server",
+            "type": "shell",
             "hide": true,
-            "command": "${input:terminateLiveProcMonServerTask}",
+            "command": "echo ${input:terminateLiveProcMonServerTask}",
         },
         {
             "label": "LiveProcMon: Open WebPage",
+            "type": "shell",
             "hide": true,
-            "command": "${input:openLiveProcMonInSimpleBrowser}",
+            "command": "echo ${input:openLiveProcMonInSimpleBrowser}",
             "dependsOn": [
                 "VSCode Utility: Wait for Report File",
                 "VSCode Utility: Wait for Report File",
                 "VSCode Utility: Split Editor"
             ],
             "dependsOrder": "sequence",
+            "problemMatcher": []
         },
         {
             "label": "LiveProcMon: Run Generator",
+            "type": "shell",
             "hide": true,
+            "command": "",
             "linux": {
                 "command": "${workspaceFolder}/.vscode/utils/liveprocmon_generator.sh"
             },
@@ -119,6 +118,7 @@
         {
             "label": "LiveProcMon: Run Server",
             "hide": true,
+            "command": "",
             "linux": {
                 "command": "${workspaceFolder}/.vscode/utils/liveprocmon_server.sh"
             },
@@ -127,42 +127,40 @@
         {
             "label": "VSCode Utility: Wait for Report File",
             "hide": true,
-            "linux": {
-                "command": "sleep",
-                "args": [
-                    "0.15s"
-                ]
-            },
+            "command": "sleep",
+            "args": [
+                "0.15s"
+            ]
         },
         {
             "label": "VSCode Utility: Split Editor",
             "hide": true,
-            "command": "${command:workbench.action.splitEditor}",
+            "command": "echo ${command:workbench.action.splitEditor}",
         },
         {
             "label": "VSCode Utility: Focus on First Group",
             "hide": true,
-            "command": "${command:workbench.action.focusFirstEditorGroup}",
+            "command": "echo ${command:workbench.action.focusFirstEditorGroup}",
         },
         {
             "label": "VSCode Utility: Toggle Terminal Twice",
             "hide": true,
-            "command": "${command:workbench.action.terminal.toggleTerminal}",
+            "command": "echo ${command:workbench.action.terminal.toggleTerminal}",
             "dependsOn": "VSCode Utility: Toggle Terminal",
             "problemMatcher": []
         },
         {
             "label": "VSCode Utility: Toggle Terminal",
             "hide": true,
-            "command": "${command:workbench.action.terminal.toggleTerminal}",
+            "command": "echo ${command:workbench.action.terminal.toggleTerminal}",
             "problemMatcher": []
-        }
+        },
     ],
     "inputs": [
         {
             "id": "openLiveProcMonInSimpleBrowser",
             "type": "command",
-            "command": "simpleBrowser.show",
+            "command": "simpleBrowser.api.open",
             "args": [
                 "http://localhost:10001"
             ]
