@@ -3,7 +3,7 @@ Template of Rust project with config to make a VSCode be IDE-like with set of us
 
 ### Main tasks
 
-<p align="center"><img src="./README.IMG1.png" alt="CppEditor"></p>
+<p align="center"><img src="./README.IMG1.png" alt="RustEditor"></p>
 
 * `Project: Rebuild` - clean and build project
 * `Project: Build` - build project without cleaning
@@ -11,14 +11,15 @@ Template of Rust project with config to make a VSCode be IDE-like with set of us
 * `Valgrind: Show Memcheck Report` - show profiler's report (check for memory leaks)
 * `Valgrind: Show Cachegrind Report` - show profiler's report (check for chache missings)
 * `Valgrind: Show Callgrind Report` - show profiler's report (check for tree of calls and theirs performing times)
+<p align="center"><img src="./README.IMG4.png" alt="RustEditor" width="400" height="200"></p>
 * `LiveProcMon: Start Monitoring` - start real-time monitoring of the target process
 * `LiveProcMon: Stop Monitoring` - stop monitoring
 
-<p align="center"><img src="./README.IMG3.png" alt="CppEditor" width="400" height="200"></p>
+<p align="center"><img src="./README.IMG3.png" alt="RustEditor" width="400" height="200"></p>
 
 ### Shortcuts (in status bar)
 
-<p align="center"><img src="./README.IMG2.png" alt="CppEditor"></p>
+<p align="center"><img src="./README.IMG2.png" alt="RustEditor"></p>
 
 * `LiveProcMon: Start Monitoring`
 * `LiveProcMon: Stop Monitoring`
