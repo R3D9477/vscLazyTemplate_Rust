@@ -1,4 +1,5 @@
 {
+    "rust-analyzer.testExplorer": true,
     "task.saveBeforeRun": "always",
     "files.autoSave": "off",
     "editor.formatOnType": true,
