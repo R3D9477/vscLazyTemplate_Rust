@@ -2,6 +2,16 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "$(library) Project: Create Library",
+            "type": "shell",
+            "command": "cargo",
+            "args": [
+                "new",
+                "${input:libraryName}",
+                "--lib"
+            ]
+        },
+        {
             "label": "$(package) Project: Rebuild",
             "dependsOrder": "sequence",
             "dependsOn": [
@@ -176,6 +186,12 @@
             "type": "command",
             "command": "workbench.action.tasks.terminate",
             "args": "LiveProcMon: Run Server"
+        },
+        {
+            "id": "libraryName",
+            "type": "promptString",
+            "description": "Enter the Rust library name",
+            "default": "my_library"
         },
     ]
 }

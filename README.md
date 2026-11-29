@@ -5,6 +5,7 @@ Template of Rust project with config to make a VSCode be IDE-like with set of us
 
 <p align="center"><img src="./README.IMG1.png" alt="RustEditor"></p>
 
+* `Project: Create Library` - add a new one library to a project
 * `Project: Rebuild` - clean and build project
 * `Project: Build` - build project without cleaning
 * `Project: Clean` - clean project
